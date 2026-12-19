@@ -6,22 +6,25 @@
   <link rel="canonical" href="https://educoreapp.in/changelog.html">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://educoreapp.in/sitemap.xml">
 
-  <title>EduCore Release Changelog — Version History &amp; Security Updates (v8.2.3) | EduCore</title>
-  <meta name="description" content="Official public release notes for EduCore Offline Windows School ERP covering v8.2.3, v7.2.3, v5.2.3–5.2.4, and v2.3.8 updates, security hardening, and installer SHA-256 checksums.">
-  <meta name="keywords" content="EduCore changelog, EduCore v8.2.3 release notes, school management software updates, EduCore installer SHA-256, SUBLIME ENTERPRISES">
+  <title>EduCore Release Notes &amp; v9.0.0 Changelog</title>
+  <meta name="description" content="Official v9.0.0 release notes for EduCore Windows School ERP: Fee &amp; Payroll module split, PII encryption hardening, UI upgrades &amp; SHA-256 checksums.">
+  <meta name="keywords" content="EduCore changelog, EduCore v9.0.0 release notes, school management software updates, EduCore installer SHA-256, SUBLIME ENTERPRISES">
   <meta name="author" content="SUBLIME ENTERPRISES">
   <meta name="robots" content="index, follow">
+  <meta property="article:published_time" content="2026-01-15T00:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-19T00:15:00+05:30">
+  <meta name="last-modified" content="2026-12-19">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://educoreapp.in/changelog.html">
-  <meta property="og:title" content="EduCore Release Changelog — Complete Version History (v2.3.8 – v8.2.3)">
+  <meta property="og:title" content="EduCore Release Changelog — Complete Version History (v2.3.8 – v9.0.0)">
   <meta property="og:description" content="Explore EduCore desktop releases, workflow improvements, security hardening, and verified Windows installer checksums.">
   <meta property="og:image" content="https://educoreapp.in/assets/img/logo.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="EduCore Release Changelog (v8.2.3)">
+  <meta name="twitter:title" content="EduCore Release Changelog (v9.0.0)">
   <meta name="twitter:description" content="Version milestones and security enhancements for EduCore Offline School Management Software.">
   <meta name="twitter:image" content="https://educoreapp.in/assets/img/logo.png">
 
@@ -62,8 +65,8 @@
         "@type": "WebPage",
         "@id": "https://educoreapp.in/changelog.html#webpage",
         "name": "EduCore Release Changelog & Version History",
-        "description": "Public version history across v2.3.8, v5.2.3–5.2.4, v7.2.3, and v8.2.3 detailing workflow additions, security hardening, and Windows installer verification.",
-        "dateModified": "2026-11-26",
+        "description": "Public version history across v2.3.8, v5.2.3–5.2.4, v7.2.3, v8.2.3, and v9.0.0 detailing workflow additions, security hardening, and Windows installer verification.",
+        "dateModified": "2026-12-19",
         "publisher": {
           "@type": "Organization",
           "@id": "https://educoreapp.in/#organization",
@@ -76,10 +79,10 @@
           "@type": "SoftwareApplication",
           "@id": "https://educoreapp.in/#software",
           "name": "EduCore School Management Software",
-          "softwareVersion": "8.2.3",
+          "softwareVersion": "9.0.0",
           "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-          "applicationCategory": "EducationalApplication, BusinessApplication",
-          "downloadUrl": "https://github.com/tyk786/EduCore/releases/download/8.2.3/Setup_EduCore_App.zip"
+          "applicationCategory": "EducationalApplication",
+          "downloadUrl": "https://github.com/tyk786/EduCore/releases/download/9.0.0/Setup_EduCore_App.zip"
         }
       }
     ]
@@ -106,7 +109,7 @@
   <header class="ec-top-header">
     <div class="ec-nav-container">
       <a href="https://educoreapp.in/" class="ec-brand-logo">
-        <picture><source srcset="assets/img/logo-nav.webp" type="image/webp"><img src="assets/img/logo-nav.webp" alt="EduCore Logo" width="38" height="38" loading="eager" decoding="async"></picture>
+        <picture><source srcset="assets/img/logo-nav.avif" type="image/avif"><source srcset="assets/img/logo-nav.webp" type="image/webp"><img src="assets/img/logo-nav.webp" alt="EduCore Logo" width="38" height="38" loading="eager" decoding="async"></picture>
         <div class="ec-brand-text">
           <div class="ec-brand-name">EduCore <span class="ec-brand-badge">Windows ERP</span></div>
           <div class="ec-brand-tagline">SUBLIME ENTERPRISES</div>
@@ -155,40 +158,75 @@
             <li aria-current="page">Release Changelog</li>
           </ol>
         </nav>
-        <span class="ec-pill-badge">Product Release Notes &amp; Build Verification</span>
-        <h1>EduCore Release Changelog</h1>
+        <span class="ec-pill-badge">Product Release Notes &amp; Build Verification &bull; Updated <time datetime="2026-12-19">Dec 19, 2026</time></span>
+        <h1 id="educore-release-changelog">EduCore Release Changelog</h1>
         <p>
-          EduCore is an offline desktop School ERP for 64-bit Windows 10 and 11 developed by SUBLIME ENTERPRISES. Storing all student, fee, payroll, and exam records inside a local encrypted SQLite database, EduCore ships regular reliability and security releases from a 30-day free trial or ₹4,499 perpetual license.
+          Full version history from v2.3.8 through v9.0.0 documenting security hardening, module architecture improvements, bug fixes, and verified Windows installer SHA-256 checksums.
         </p>
       </div>
     </section>
 
     <div class="ec-log-wrap">
 
-      <!-- Release v8.2.3 -->
+      <!-- Release v9.0.0 -->
       <article class="ec-release-card" style="border-top: 4px solid var(--ec-emerald);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <h2 style="color: var(--ec-ink); font-size: 22px; font-weight: 800; margin: 0;">Version 8.2.3 — Enterprise Edition</h2>
-            <span class="ec-release-badge latest">Current Release (Oct–Nov 2026)</span>
+            <h2 id="version-9-0-0-enterprise-edition" style="color: var(--ec-ink); font-size: 22px; font-weight: 800; margin: 0;">Version 9.0.0 — Enterprise Edition</h2>
+            <span class="ec-release-badge latest">Current Release (Dec 2026)</span>
           </div>
-          <a href="https://github.com/tyk786/EduCore/releases/download/8.2.3/Setup_EduCore_App.zip" class="ec-btn-solid" style="padding: 8px 16px; font-size: 13px;" target="_blank">Download v8.2.3 (.zip)</a>
+          <a href="https://github.com/tyk786/EduCore/releases/download/9.0.0/Setup_EduCore_App.zip" class="ec-btn-solid" style="padding: 8px 16px; font-size: 13px;" target="_blank" rel="noopener noreferrer">Download v9.0.0 (.zip)</a>
         </div>
 
-        <h3 style="color: var(--ec-emerald-deep); font-size: 15px; font-weight: 700; margin: 16px 0 8px;">New Workflows &amp; UI Upgrades</h3>
+        <h3 id="v9-ui-architecture-lifecycle" style="color: var(--ec-emerald-deep); font-size: 15px; font-weight: 700; margin: 16px 0 8px;">UI Redesign, Lifecycle &amp; Architecture</h3>
         <ul style="color: var(--ec-ink-body); font-size: 14px; line-height: 1.75; margin: 0 0 14px; padding-left: 20px;">
-          <li><strong>Dedicated Fees &amp; Payroll Workspaces:</strong> Split unified finance into separate <strong>Fees</strong> and <strong>Payroll</strong> modules alongside <strong>Expenses</strong>, with distinct billing/salary dashboards and role-gated payroll sidebar visibility for authorized staff.</li>
+          <li><strong>Redesigned About &amp; Technical Support View:</strong> Rebuilt the About screen from scratch as a centered, non-scrolling layout with clickable <code>info@educoreapp.in</code> email, helpline phone, and <code>educoreapp.in</code> links, one-click clipboard copy controls with inline confirmation, and direct Feedback Hub routing.</li>
+          <li><strong>Safe Exit, Mutex &amp; Tab-Timer Lifecycle:</strong> Added deferred tab-timer cleanup across all tabbed workspaces to prevent frame-switch race errors, routed Login-screen exits through the full shutdown pipeline (preserving shutdown backups and audit logs), and deferred Windows single-instance mutex locking cleanly to startup.</li>
+          <li><strong>Frozen Domain DTOs &amp; Calendar Popup Polish:</strong> Completed Phase 2 immutable domain DTO migration across student, staff, attendance, exam, timetable, library, event, finance, and report services; refined the in-app calendar picker with debounced focus negotiation and outside-click dismissal across high-DPI displays.</li>
+        </ul>
+
+        <h3 id="v9-security-pii-licensing" style="color: var(--ec-emerald-deep); font-size: 15px; font-weight: 700; margin: 14px 0 8px;">Zero-Trust Security, PII Protection &amp; Financial Parity</h3>
+        <ul style="color: var(--ec-ink-body); font-size: 14px; line-height: 1.75; margin: 0 0 16px; padding-left: 20px;">
+          <li><strong>End-to-End PII Decryption &amp; PDF Hardening:</strong> Ensures encrypted Aadhaar, phone, and account fields decrypt cleanly before rendering Student Admission Files, ID cards, QR payloads, and Export Packages; sanitizes filenames across salary, expense, attendance, and profile PDFs and respects configured report directories.</li>
+          <li><strong>Full Integer-Cent Parity &amp; Schema Backfill:</strong> Backfilled legacy integer-cent columns across all 11 monetary tables and migrated Expense summaries, Report Builder financial reports, cashflow checks, and Data Integrity checks (+1 cent tolerance) to strict integer-cent arithmetic while preserving omitted fields on partial student edits.</li>
+          <li><strong>Zero-Trust Session &amp; Service-Layer RBAC:</strong> Enforces active Ed25519 cryptographic session validation across all domain write mutators, invalidates session keys on exit or missing/corrupt license state, enforces maintenance and Report Builder permissions with atomic audit trails, closes cross-thread connections on restore, and adds teacher library-loan deletion guards.</li>
+          <li><strong>Ed25519 Online Trial Hardening, Docs &amp; Leaner Build:</strong> Hardened the trial activation service with HMAC verification and rate-limit cleanup, updated <code>EULA.txt</code> (third-party open-source notices and Srinagar, J&amp;K jurisdiction) and <code>README.txt</code> (clarifying the brief 1-time online trial setup check and <code>%LOCALAPPDATA%\EduCore\config\</code> storage), and shipped a smaller <strong>84.63 MB</strong> Nuitka C++ LTO installer verified <strong>0/65 Clean</strong> on VirusTotal.</li>
+        </ul>
+
+        <div class="ec-vault-panel" style="padding: 16px 18px; font-size: 12px;">
+          <div class="ec-vault-head" style="margin-bottom: 10px; padding-bottom: 10px;">
+            <strong style="color: #ffffff;">Verified Build Checksums (v9.0.0)</strong>
+            <a href="https://www.virustotal.com/gui/file/2f289f4897feb70ee3173703041b96d1a51db753e1003f6f7267bcf792530dbc" target="_blank" rel="noopener noreferrer" class="ec-vt-pill">✓ VirusTotal 0/65 Clean</a>
+          </div>
+          <div><strong style="color: #ffffff;">EduCore_Setup_v9.0.0.exe (84.63 MB):</strong> <code class="ec-vault-hash">2f289f4897feb70ee3173703041b96d1a51db753e1003f6f7267bcf792530dbc</code></div>
+          <div style="margin-top: 4px;"><strong style="color: #ffffff;">Setup_EduCore_App.zip (84.36 MB):</strong> <code class="ec-vault-hash">16005f308f4d4c699212e9bd314b36cbb116ee8afa74641c1b4aad0caa943550</code></div>
+        </div>
+      </article>
+
+      <!-- Release v8.2.3 -->
+      <article class="ec-release-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h2 id="version-8-2-3-enterprise-edition" style="color: var(--ec-ink); font-size: 20px; font-weight: 800; margin: 0;">Version 8.2.3 — Enterprise Edition</h2>
+            <span class="ec-release-badge">Oct–Nov 2026</span>
+          </div>
+          <span class="ec-release-badge">Superseded by v9.0.0</span>
+        </div>
+
+        <h3 id="new-workflows-ui-upgrades" style="color: var(--ec-emerald-deep); font-size: 15px; font-weight: 700; margin: 16px 0 8px;">New Workflows &amp; UI Upgrades</h3>
+        <ul style="color: var(--ec-ink-body); font-size: 14px; line-height: 1.75; margin: 0 0 14px; padding-left: 20px;">
+          <li><strong>Dedicated Fees &amp; Payroll Workspaces:</strong> Split unified finance into separate <strong>Fees</strong> (Ocean Blue &amp; Cyan Operations Cockpit) and <strong>Payroll</strong> (Emerald &amp; Burgundy Executive Pipeline) modules alongside <strong>Expenses</strong>, with role-gated payroll sidebar visibility for authorized staff.</li>
           <li><strong>Weekly &amp; Alternating-Week Timetables:</strong> Added day selection, subject distribution controls, and automated teacher collision prevention for both standard weekly and alternating-week school schedules.</li>
           <li><strong>Exam Matrix Save Guards &amp; Preset Controls:</strong> Added unsaved-edit confirmation prompts when switching tabs, classes, or exam terms; single-cell mark clearing; and safer exam preset switching.</li>
           <li><strong>Native High-DPI Date Picker:</strong> Replaced legacy external calendar widgets with a built-in, click-anywhere-to-dismiss calendar picker.</li>
         </ul>
 
-        <h3 style="color: var(--ec-emerald-deep); font-size: 15px; font-weight: 700; margin: 14px 0 8px;">Security Hardening, Licensing &amp; Installer Safety</h3>
+        <h3 id="security-hardening-licensing-installer-safety" style="color: var(--ec-emerald-deep); font-size: 15px; font-weight: 700; margin: 14px 0 8px;">Security Hardening, Licensing &amp; Installer Safety</h3>
         <ul style="color: var(--ec-ink-body); font-size: 14px; line-height: 1.75; margin: 0 0 16px; padding-left: 20px;">
-          <li><strong>Login &amp; Permission Hardening (Nov 2026):</strong> Added login rate-limiting/lockout protection, password-change ownership enforcement, strict permission checks on fee reversals and data exports, and percentage bounds (`0–100%`) on fee discounts.</li>
+          <li><strong>Login &amp; Permission Hardening (Nov 2026):</strong> Added login rate-limiting/lockout protection, password-change ownership enforcement, strict permission checks on fee reversals and data exports, and percentage bounds (<code>0–100%</code>) on fee discounts.</li>
           <li><strong>Safe Documents &amp; Exports:</strong> Enforced file-extension allowlists and 15 MB upload caps on student/staff attachments, safe text escaping in generated PDFs, and formula-injection sanitization in CSV exports.</li>
           <li><strong>Startup Backup Check &amp; Single-Instance Installer Guard:</strong> Verifies database integrity on startup before login, enforces authorization on backup/restore actions, ensures atomic monthly fee/salary rollbacks, and detects running instances during Windows setup upgrades while preserving all local school data.</li>
-          <li><strong>Licensing Enforcement &amp; Documentation:</strong> Added strict activation enforcement on expired trials and published `v8.2.3` SHA-256 checksums, VirusTotal `0/72` Clean verification, and illustrated SmartScreen setup steps.</li>
+          <li><strong>Licensing Enforcement &amp; Documentation:</strong> Added strict activation enforcement on expired trials and published <code>v8.2.3</code> SHA-256 checksums, VirusTotal <code>0/72</code> Clean verification, and illustrated SmartScreen setup steps.</li>
         </ul>
 
         <div class="ec-vault-panel" style="padding: 16px 18px; font-size: 12px;">
@@ -204,7 +242,7 @@
       <!-- Release v7.2.3 -->
       <article class="ec-release-card">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-          <h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Version 7.2.3 — Reporting, Results &amp; Packaging</h2>
+          <h2 id="version-7-2-3-reporting-results-packaging" style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Version 7.2.3 — Reporting, Results &amp; Packaging</h2>
           <span class="ec-release-badge">September 19, 2026</span>
         </div>
         <ul style="color: #475569; font-size: 14px; line-height: 1.75; margin: 0; padding-left: 20px;">
@@ -218,7 +256,7 @@
       <!-- Release v5.2.3 & v5.2.4 -->
       <article class="ec-release-card">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-          <h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Versions 5.2.3 &amp; 5.2.4 — Security, Quota &amp; UI Architecture</h2>
+          <h2 id="versions-5-2-3-5-2-4-security-quota-ui-architect" style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Versions 5.2.3 &amp; 5.2.4 — Security, Quota &amp; UI Architecture</h2>
           <span class="ec-release-badge">September 14–18, 2026</span>
         </div>
         <ul style="color: #475569; font-size: 14px; line-height: 1.75; margin: 0; padding-left: 20px;">
@@ -233,7 +271,7 @@
       <!-- Release v2.3.8 -->
       <article class="ec-release-card">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-          <h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Version 2.3.8 — Offline Concurrency &amp; Core Modules Overhaul</h2>
+          <h2 id="version-2-3-8-offline-concurrency-core-modules-o" style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Version 2.3.8 — Offline Concurrency &amp; Core Modules Overhaul</h2>
           <span class="ec-release-badge">August 17–31, 2026</span>
         </div>
         <ul style="color: #475569; font-size: 14px; line-height: 1.75; margin: 0; padding-left: 20px;">
@@ -246,7 +284,7 @@
       <!-- Early Foundation Releases -->
       <article class="ec-release-card">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-          <h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Versions 1.1.0 – 2.0.6 — Initial Windows Releases</h2>
+          <h2 id="versions-1-1-0-2-0-6-initial-windows-releases" style="color: #0f172a; font-size: 20px; font-weight: 800; margin: 0;">Versions 1.1.0 – 2.0.6 — Initial Windows Releases</h2>
           <span class="ec-release-badge">July 2026</span>
         </div>
         <p style="color: #475569; font-size: 14px; line-height: 1.7; margin: 0;">
@@ -278,15 +316,19 @@
     <div class="ec-footer-container">
       <div class="ec-footer-grid">
         <div class="ec-footer-brand">
-          <h3>EduCore</h3>
+          <h3 id="educore">EduCore</h3>
           <p>The premier offline Windows school ERP system. EduCore gives your school complete data privacy, fast desktop speed, and zero cloud costs.</p>
           <p>Developed with passion by <strong>SUBLIME ENTERPRISES</strong>.</p>
         </div>
 
         <div class="ec-footer-col">
-          <h4>Explore</h4>
+          <h4 id="explore">Solutions &amp; Explore</h4>
           <ul class="ec-footer-links">
-            <li><a href="https://educoreapp.in/">Home</a></li>
+            <li><a href="school-fee-management-software.html">Fee &amp; Receipt Software</a></li>
+            <li><a href="cbse-report-card-marksheet-software.html">CBSE Marksheet Software</a></li>
+            <li><a href="school-attendance-id-card-tc-software.html">Attendance, IDs &amp; TCs</a></li>
+            <li><a href="school-staff-payroll-timetable-library-software.html">Payroll &amp; Timetable Software</a></li>
+            <li><a href="offline-school-erp-india.html">Offline School ERP India</a></li>
             <li><a href="screenshots.html">UI Screenshots</a></li>
             <li><a href="system-requirements.html">System Requirements</a></li>
             <li><a href="help-support.html">User Manual &amp; Docs</a></li>
@@ -295,20 +337,23 @@
         </div>
 
         <div class="ec-footer-col">
-          <h4>Licensing &amp; Legal</h4>
+          <h4 id="licensing-legal">Licensing &amp; Legal</h4>
           <ul class="ec-footer-links">
             <li><a href="licensing.html">Licensing Plans</a></li>
             <li><a href="school-management-software-faq.html">School Software FAQ</a></li>
             <li><a href="changelog.html">Release Changelog</a></li>
             <li><a href="privacy-policy.html">Data Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
             <li><a href="about-us.html">About Us</a></li>
             <li><a href="contact-us.html">Contact Us</a></li>
           </ul>
         </div>
 
         <div class="ec-footer-col ec-footer-contact">
-          <h4>Official Support</h4>
+          <h4 id="official-support">Official Support</h4>
           <p>Email: <a href="mailto:info@educoreapp.in">info@educoreapp.in</a></p>
+          <p>Phone / WhatsApp: <a href="tel:+919906793888">+91 9906793888</a></p>
+          <p>Location: Srinagar, Jammu &amp; Kashmir, India</p>
           <p>Operating System: Windows 10 &amp; 11 (64-bit)</p>
           <p>Support Hours: Mon - Sat (9:00 AM - 6:00 PM IST)</p>
         </div>
@@ -318,7 +363,7 @@
         <div>© 2026 SUBLIME ENTERPRISES. All Rights Reserved.</div>
         <div class="ec-footer-bottom-links">
           <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="EULA.txt" target="_blank">Terms of Service</a>
+          <a href="terms-of-service.html">Terms of Service</a>
           <a href="licensing.html">Pricing</a>
           <a href="contact-us.html">Contact</a>
         </div>

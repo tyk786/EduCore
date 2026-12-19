@@ -39,7 +39,7 @@ function registerEduCoreAgentTools() {
   // Tool 1: Calculate Pricing Tier
   navigator.modelContext.registerTool({
     name: 'calculateLicensePricing',
-    description: 'Calculates the recommended EduCore one-time lifetime license plan, cost, and renewal for a given school student enrollment.',
+    description: 'Calculates the recommended EduCore 1-year institutional license plan, Year-1 cost, and flat annual renewal for a given school student enrollment.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -65,7 +65,7 @@ function registerEduCoreAgentTools() {
         plan = 'Basic Tier';
         price = '₹4,499';
         renewal = '₹1,499 / year';
-        desc = 'Up to 200 students. Lifetime offline license with full student, attendance, fee, and exam marksheet tools.';
+        desc = 'Up to 200 students. 1-year offline institutional license with full student, attendance, fee, and exam marksheet tools.';
       } else if (count <= 500) {
         plan = 'Standard Tier (Most Popular)';
         price = '₹9,999';
@@ -87,7 +87,7 @@ function registerEduCoreAgentTools() {
         renewal = '₹8,999 / year';
         desc = 'Up to 2,000 students. Large institutional campus infrastructure with all 10 modules unlocked.';
       } else {
-        plan = 'Ultimate Tier (3,000+ Students)';
+        plan = 'Ultimate Tier (Up to 3,000 Students)';
         price = '₹59,999';
         renewal = '₹11,999 / year';
         desc = 'Up to 3,000 students with custom CBSE/State Board marksheet support and dedicated priority assistance.';
@@ -95,7 +95,7 @@ function registerEduCoreAgentTools() {
       return {
         content: [{
           type: 'text',
-          text: `For a school with ${count} students: Recommended plan is ${plan}. Price: ${price} (One-Time Perpetual License). Annual Support: ${renewal}. Details: ${desc}`
+          text: `For a school with ${count} students: Recommended plan is ${plan}. Year-1 License: ${price}. Annual Renewal: ${renewal} (extends login access; exports & backups always stay yours). Details: ${desc}`
         }]
       };
     }
@@ -145,7 +145,7 @@ function registerEduCoreAgentTools() {
   // Tool 3: Search FAQ
   navigator.modelContext.registerTool({
     name: 'searchFAQ',
-    description: 'Searches EduCore knowledge base of 25 authoritative School ERP and management software FAQs covering pricing, offline security, marksheets, and setup.',
+    description: 'Searches EduCore knowledge base FAQs covering pricing, offline security, marksheets, and setup.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -155,7 +155,7 @@ function registerEduCoreAgentTools() {
     },
     execute: async function (args) {
       const q = (args.query || '').toLowerCase().trim();
-      const items = document.querySelectorAll('.ec-faq-item, article');
+      const items = document.querySelectorAll('.ec-faq-item, .ec-faq-section article');
       const results = [];
       items.forEach(function (el) {
         const title = el.querySelector('h3');
@@ -172,7 +172,7 @@ function registerEduCoreAgentTools() {
           type: 'text',
           text: results.length > 0
             ? `Found ${results.length} matching FAQs:\n` + results.slice(0, 5).map(r => `• Q: ${r.question}\n  A: ${r.answer}`).join('\n\n')
-            : `No FAQs found matching "${q}". Please contact support at info@educoreapp.in.`
+            : `No matching FAQs on this page for "${q}". Browse all 25 answers at https://educoreapp.in/school-management-software-faq.html?q=${encodeURIComponent(q)} or contact info@educoreapp.in.`
         }]
       };
     }
@@ -198,6 +198,97 @@ function registerEduCoreAgentTools() {
           text: `Thank you, ${args.name}. Your inquiry has been routed to the official support desk (info@educoreapp.in). Our educational technology team responds within 24 business hours.`
         }]
       };
+    }
+  });
+
+  // Tool 5: Site-Wide & Page Content Search
+  navigator.modelContext.registerTool({
+    name: 'siteSearch',
+    description: 'Searches sections, headings, module lists, definitions, pricing tiers, and FAQs on the active EduCore page and returns relevant excerpts and section links.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Topic or keyword to search (e.g., "payroll", "fees", "backup", "sqlite", "trial")' }
+      },
+      required: ['query']
+    },
+    execute: async function (args) {
+      const q = (args.query || '').toLowerCase().trim();
+      if (!q) {
+        return { content: [{ type: 'text', text: 'Please provide a non-empty search query.' }] };
+      }
+      const candidates = document.querySelectorAll('main section, main .ec-card, main .ec-module-card, main .ec-faq-item, main .ec-pillar-card');
+      const matches = [];
+      const seen = new Set();
+      candidates.forEach(function (el) {
+        const heading = el.querySelector('h1, h2, h3');
+        const bodyText = el.textContent.replace(/\s+/g, ' ').trim();
+        if (heading && bodyText.toLowerCase().includes(q)) {
+          const title = heading.textContent.trim();
+          if (seen.has(title)) return;
+          seen.add(title);
+          const id = heading.id || el.id || '';
+          const anchor = id ? '#' + id : '';
+          matches.push(`${title}${anchor ? ' (' + anchor + ')' : ''}: ${bodyText.slice(0, 220)}`);
+        }
+      });
+      return {
+        content: [{
+          type: 'text',
+          text: matches.length > 0
+            ? `Matched ${matches.length} section(s) for "${q}":\n` + matches.slice(0, 5).map(m => '• ' + m).join('\n')
+            : `No direct matches for "${q}" on this page. Explore /school-management-software-faq.html, /licensing.html, or /help-support.html.`
+        }]
+      };
+    }
+  });
+
+  // Tool 6: Navigate to Page Section or Key Site Resource
+  navigator.modelContext.registerTool({
+    name: 'navigateToSection',
+    description: 'Scrolls smoothly to a homepage section or returns the canonical URL for key EduCore resources (pillars, definitions, dashboard, modules, comparison, pricing, faq, install, download, demo-request, screenshots, licensing, docs, changelog, about, contact, terms).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', description: 'Section ID or resource slug (e.g., "modules", "pricing", "download", "demo-request", "screenshots", "licensing", "terms")' }
+      },
+      required: ['target']
+    },
+    execute: async function (args) {
+      const key = (args.target || '').toLowerCase().trim().replace(/^#/, '');
+      const pageMap = {
+        'licensing': 'https://educoreapp.in/licensing.html',
+        'pricing-page': 'https://educoreapp.in/licensing.html',
+        'screenshots': 'https://educoreapp.in/screenshots.html',
+        'specs': 'https://educoreapp.in/system-requirements.html',
+        'system-requirements': 'https://educoreapp.in/system-requirements.html',
+        'faq-page': 'https://educoreapp.in/school-management-software-faq.html',
+        'docs': 'https://educoreapp.in/help-support.html',
+        'manual': 'https://educoreapp.in/help-support.html',
+        'changelog': 'https://educoreapp.in/changelog.html',
+        'about': 'https://educoreapp.in/about-us.html',
+        'contact': 'https://educoreapp.in/contact-us.html',
+        'privacy': 'https://educoreapp.in/privacy-policy.html',
+        'terms': 'https://educoreapp.in/terms-of-service.html',
+        'tco': 'https://educoreapp.in/offline-vs-cloud-school-erp-tco-guide.html'
+      };
+      const sectionAliases = {
+        'definitions': 'direct-answers',
+        'glossary': 'direct-answers',
+        'modules': 'features',
+        'faq': 'faq-preview',
+        'walkthrough': 'demo-request'
+      };
+      const targetId = sectionAliases[key] || key;
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return { content: [{ type: 'text', text: `Navigated to section #${targetId} on the current page.` }] };
+      }
+      if (pageMap[key]) {
+        return { content: [{ type: 'text', text: `Target resource available at: ${pageMap[key]}` }] };
+      }
+      return { content: [{ type: 'text', text: `Section or resource "${key}" not found. Valid homepage sections: pillars, direct-answers, dashboard, features, comparison, pricing, faq-preview, install, download, demo-request.` }] };
     }
   });
 }
@@ -260,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (err) {}
       }
       let planName = count <= 50 ? 'Free Trial (₹0)' : count <= 200 ? 'Basic Tier (₹4,499)' : count <= 500 ? 'Standard Tier (₹9,999)' : count <= 700 ? 'Professional Tier (₹14,999)' : count <= 1000 ? 'Enterprise Tier (₹22,499)' : count <= 2000 ? 'Diamond Tier (₹37,499)' : 'Ultimate Tier (₹59,999)';
-      calcResult.innerHTML = `<div style="background: #070b14; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px; padding: 14px 18px; color: #e2e8f0; font-size: 14px; line-height: 1.6;"><strong style="color: #34d399;">Recommended Plan:</strong> ${planName} for ${count} students. Includes lifetime offline data sovereignty and all 10 modules unlocked.</div>`;
+      calcResult.innerHTML = `<div style="background: #070b14; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px; padding: 14px 18px; color: #e2e8f0; font-size: 14px; line-height: 1.6;"><strong style="color: #34d399;">Recommended Plan:</strong> ${planName} for ${count} students. Includes 1-year offline operation with all 10 modules unlocked, flat yearly renewal, and permanent ownership of exported records &amp; backups.</div>`;
       calcResult.style.display = 'block';
     });
   }
@@ -311,12 +402,120 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    // Apply URL ?q= or ?query= automatically on load
+    // Apply URL ?q= or ?query= automatically on load (ignore unreplaced SearchAction template placeholders)
     const params = new URLSearchParams(window.location.search);
-    const initialQuery = params.get('q') || params.get('query');
-    if (initialQuery) {
+    const initialQuery = (params.get('q') || params.get('query') || '').trim();
+    if (initialQuery && !/^\{.*\}$/.test(initialQuery)) {
       faqSearchInput.value = initialQuery;
       runFaqFilter(initialQuery);
     }
   }
+
+  // Walkthrough / Demo Request Query Handler on contact-us.html
+  const demoSummary = document.getElementById('demo-query-summary');
+  if (demoSummary) {
+    const params = new URLSearchParams(window.location.search);
+    const adminName = (params.get('admin_name') || params.get('name') || '').trim();
+    const adminEmail = (params.get('admin_email') || params.get('email') || '').trim();
+    const schoolName = (params.get('school_name') || '').trim();
+    const studentCount = (params.get('student_count') || '').trim();
+    const customQuestion = (params.get('question') || '').trim();
+
+    if (adminName || adminEmail || schoolName || studentCount || customQuestion) {
+      demoSummary.style.display = 'block';
+      demoSummary.textContent = '';
+
+      const isQuestion = Boolean(customQuestion);
+      const title = document.createElement('strong');
+      title.textContent = isQuestion ? 'Technical Question Prepared for ' : 'Walkthrough Request Prepared for ';
+      demoSummary.appendChild(title);
+
+      const details = document.createElement('span');
+      details.textContent = [
+        schoolName || (isQuestion ? 'Your Institution' : 'Your School'),
+        studentCount ? `(${studentCount} students)` : '',
+        adminName ? `— Contact: ${adminName}` : '',
+        adminEmail ? `<${adminEmail}>` : ''
+      ].filter(Boolean).join(' ');
+      demoSummary.appendChild(details);
+
+      if (customQuestion) {
+        const qBox = document.createElement('p');
+        qBox.style.cssText = 'margin: 8px 0 0; padding: 10px 12px; background: #ffffff; border: 1px solid var(--ec-border); border-radius: 8px; font-size: 13px; color: var(--ec-ink);';
+        qBox.textContent = `Question: "${customQuestion}"`;
+        demoSummary.appendChild(qBox);
+      }
+
+      const hint = document.createElement('p');
+      hint.style.cssText = 'margin: 8px 0 12px; font-size: 13.5px; color: var(--ec-ink-body);';
+      hint.textContent = 'Send your pre-filled inquiry to SUBLIME ENTERPRISES (info@educoreapp.in) via Email, WhatsApp (+91 9906793888), or copy below:';
+      demoSummary.appendChild(hint);
+
+      const mailSubject = isQuestion
+        ? `EduCore Technical Question - ${adminName || 'School Inquiry'}`
+        : `EduCore Live Walkthrough Request - ${schoolName || 'School Inquiry'}`;
+      const mailBody = isQuestion
+        ? `Hello SUBLIME ENTERPRISES Team,\n\nAdministrator Name: ${adminName || 'Not provided'}\nEmail: ${adminEmail || 'Not provided'}\n\nQuestion:\n${customQuestion}\n`
+        : `Hello SUBLIME ENTERPRISES Team,\n\nWe would like to request a live EduCore walkthrough:\n- Administrator Name: ${adminName || 'Not provided'}\n- Email: ${adminEmail || 'Not provided'}\n- School Name: ${schoolName || 'Not provided'}\n- Estimated Student Count: ${studentCount || 'Not provided'}\n`;
+
+      const actionWrap = document.createElement('div');
+      actionWrap.style.cssText = 'display: flex; flex-wrap: wrap; gap: 10px; align-items: center;';
+
+      const mailBtn = document.createElement('a');
+      mailBtn.className = 'ec-btn-primary';
+      mailBtn.href = `mailto:info@educoreapp.in?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+      mailBtn.textContent = isQuestion ? 'Send Question via Email →' : 'Send Walkthrough Email Now →';
+      actionWrap.appendChild(mailBtn);
+
+      const waBtn = document.createElement('a');
+      waBtn.className = 'ec-btn-outline';
+      waBtn.href = `https://wa.me/919906793888?text=${encodeURIComponent(mailBody)}`;
+      waBtn.target = '_blank';
+      waBtn.rel = 'noopener noreferrer';
+      waBtn.textContent = 'Send via WhatsApp';
+      actionWrap.appendChild(waBtn);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'ec-btn-outline';
+      copyBtn.style.cursor = 'pointer';
+      copyBtn.textContent = 'Copy Message';
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mailBody).then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy Message'; }, 2200);
+          });
+        }
+      });
+      actionWrap.appendChild(copyBtn);
+
+      demoSummary.appendChild(actionWrap);
+    }
+  }
+
+  // Mobile-to-Desktop Download Reminder / Share Helper
+  document.querySelectorAll('.ec-share-download-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'EduCore Windows School ERP (30-Day Free Trial)',
+        text: 'Download EduCore Offline Windows School Management Software (v9.0.0) on your school PC:',
+        url: 'https://educoreapp.in/#download'
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareData.url);
+        const orig = btn.textContent;
+        btn.textContent = 'Download Link Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 2400);
+      }
+    });
+  });
 });

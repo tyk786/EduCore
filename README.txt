@@ -1,6 +1,6 @@
 ================================================================================
   EduCore - Desktop School Management & ERP System
-  Version: 8.2.3 (Enterprise Edition)
+  Version: 9.0.0 (Enterprise Edition)
   Quick Start, Operational & Best Practices Guide
 ================================================================================
 
@@ -18,7 +18,7 @@ and ERP System designed for educational institutions.
     Database:     %LOCALAPPDATA%\EduCore\school_management.db
     Auto-Backups: %LOCALAPPDATA%\EduCore\backups\auto\
     Audit Logs:   %LOCALAPPDATA%\EduCore\educore_audit.log
-    Configs:      %LOCALAPPDATA%\EduCore\
+    Configs:      %LOCALAPPDATA%\EduCore\config\
 
 * Note: Application updates and uninstalls safely preserve all existing school
   databases, student records, and backup archives.
@@ -31,7 +31,7 @@ and ERP System designed for educational institutions.
 2. Right-click Setup_EduCore_App.zip, select "Extract All...", and click
    Extract. (Always run the installer from the extracted folder, not from
    inside the compressed ZIP preview.)
-3. Open the extracted folder and double-click "EduCore_Setup_v8.2.3.exe".
+3. Open the extracted folder and double-click "EduCore_Setup_v9.0.0.exe".
    * If Windows displays a SmartScreen prompt, follow Section 3 below.
 4. Follow the setup wizard prompts, click Install, and then click Finish.
 5. Launch "EduCore" from your Desktop or Start Menu.
@@ -46,10 +46,13 @@ and ERP System designed for educational institutions.
 --------------------------------------------------------------------------------
 3. WINDOWS DEFENDER SMARTSCREEN & SECURITY VERIFICATION
 --------------------------------------------------------------------------------
-100% Safe, Offline & Virus-Free:
-EduCore is a completely offline, self-contained school ERP designed for strict
-institutional data privacy. No student records, grades, or fee data are ever
-sent to third-party cloud servers.
+100% Local Institutional Data & Privacy:
+EduCore is an offline-first, self-contained school ERP designed for strict
+institutional data privacy. All student records, grades, staff, and fee data
+stay 100% local on your PC and are never sent to third-party cloud servers.
+Initial 30-day trial activation requires a brief one-time online check against
+the activation service (there is no offline fallback for initial trial setup).
+Once activated, EduCore operates 100% offline.
 
 Why Does Windows SmartScreen Appear ("Windows protected your PC")?
 - When installing freshly released software, Microsoft Defender SmartScreen
@@ -69,12 +72,12 @@ Why Does Windows SmartScreen Appear ("Windows protected your PC")?
 How to Confirm & Proceed (2 Simple Clicks):
   Step 1: Directly under the SmartScreen message, click the underlined
           "More info" link to reveal the application details.
-  Step 2: Verify that the App name is "EduCore_Setup_v8.2.3.exe", then click
+  Step 2: Verify that the App name is "EduCore_Setup_v9.0.0.exe", then click
           the "Run anyway" button at the bottom right to start installation.
 
 Troubleshooting (If "Run anyway" is Not Visible):
 If your school PC is managed by IT group policies or running Windows S-Mode:
-  Right-click "EduCore_Setup_v8.2.3.exe" -> select Properties -> check the
+  Right-click "EduCore_Setup_v9.0.0.exe" -> select Properties -> check the
   "Unblock" checkbox at the bottom of the General tab -> click Apply.
 
 Illustrated Step-by-Step PDF Guide:
@@ -134,8 +137,7 @@ EduCore features an enterprise automated backup engine:
   to guarantee corrupted files are never backed up.
 - Automatic Rotation: Keeps the newest 30 automated backup archives and prunes
   older archives to conserve disk space.
-- Manual Backups: Perform on-demand backups anytime via Settings -> Maintenance ->
-  Backup & Restore.
+- Manual Backups: Perform on-demand backups anytime via Settings -> Backup & Restore.
 - Best Practice: Periodically copy the "%LOCALAPPDATA%\EduCore\backups\" folder
   to a secure external drive or secondary storage.
 
@@ -143,19 +145,20 @@ EduCore features an enterprise automated backup engine:
 6. LICENSING & ACTIVATION TIERS
 --------------------------------------------------------------------------------
 EduCore includes a 30-day Evaluation Trial (up to 50 active students).
-For commercial deployment, perpetual node-locked license tiers are available
-based on active student capacity:
+For commercial deployment, time-bound 1-year (365-day) node-locked license
+tiers are available based on active student capacity (flat annual renewals
+extend login access; exported records and local backups stay your property):
 
 - TRIAL Tier:        30 days evaluation, up to 50 active students.
-- BASIC Tier:        Perpetual license, up to 200 active students.
-- STANDARD Tier:     Perpetual license, up to 500 active students.
-- PROFESSIONAL Tier: Perpetual license, up to 700 active students.
-- ENTERPRISE Tier:   Perpetual license, up to 1,000 active students.
-- DIAMOND Tier:      Perpetual license, up to 2,000 active students.
-- ULTIMATE Tier:     Perpetual license, up to 3,000 active students.
+- BASIC Tier:        1-year license + renewal, up to 200 active students.
+- STANDARD Tier:     1-year license + renewal, up to 500 active students.
+- PROFESSIONAL Tier: 1-year license + renewal, up to 700 active students.
+- ENTERPRISE Tier:   1-year license + renewal, up to 1,000 active students.
+- DIAMOND Tier:      1-year license + renewal, up to 2,000 active students.
+- ULTIMATE Tier:     1-year license + renewal, up to 3,000 active students.
 
 To activate your license:
-1. Open EduCore -> Settings -> Help & Licensing -> License Management.
+1. Open EduCore -> Settings -> License Management.
 2. Note your unique Machine ID displayed in the dialog.
 3. Email your Machine ID to info@educoreapp.in to obtain your key, then enter
    your authorized cryptographic activation key to activate instantly.

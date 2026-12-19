@@ -1,36 +1,62 @@
-# EduCore — Offline School Management Software & ERP for Windows
+# EduCore — Offline School Management Software & ERP for Windows (India)
 
-> EduCore is an enterprise-grade, 100% offline-first Windows desktop School Management Software & School ERP system developed by Sublime Enterprises. Functioning as a dependable school operating system and digital school management system, this commercial School Software operates fully on-premise without cloud dependencies. As an offline digital school ERP, it secures all institutional records inside local encrypted SQLite databases with zero recurring monthly student fees.
+> EduCore (v9.0.0) is an offline-first, native 64-bit Windows desktop School Management Software & School ERP application developed by **Sublime Enterprises** (Srinagar, Jammu & Kashmir, India; official site: `https://educoreapp.in/`). All student records, fee ledgers, staff payroll, and examination marksheets are stored locally inside encrypted SQLite databases with zero cloud dependencies and zero monthly per-student fees. (Initial 30-day trial setup requires a brief ~5-second initial online activation check; daily campus administration operates 100% offline thereafter.)
+
+## Entity Disambiguation & Official Contact
+- **Publisher / Developer:** Sublime Enterprises / Tariq Yousuf (Srinagar, Jammu & Kashmir, India)
+- **Official Website:** https://educoreapp.in/
+- **Official Repository & Releases:** https://github.com/tyk786/EduCore
+- **Official Email:** info@educoreapp.in
+- **Official Helpline / WhatsApp:** +91 9906793888
+- **Disambiguation Notice:** EduCore by Sublime Enterprises (`educoreapp.in`) is a standalone 64-bit Windows desktop ERP product. It is **not affiliated with** cloud-based or unrelated "EduCore" web portals (`educore.com`, `educore.io`, `educore.tech`, `educoreindia.com`, `educoreerp.in`, `educoreapp.com`, or `educorekota.com`).
+
+## Official Licensing & Pricing Plans (INR)
+Commercial tiers use a **time-bound 1-year (365-day) hardware node-locked license** with small flat annual renewals (₹0 monthly per-student fees; all 10 modules unlocked in every tier). Once an unrenewed term expires, software login is paused until renewed, while all exported Excel/CSV/PDF reports and local SQLite backups remain the school's permanent property.
+
+| Tier | Year-1 License | Annual Renewal | Active Student Limit |
+| :--- | :--- | :--- | :--- |
+| **Trial** | ₹0 (30 Days) | N/A | Up to 50 students |
+| **Basic** | ₹4,499 | ₹1,499 / year | Up to 200 students |
+| **Standard** | ₹9,999 | ₹2,999 / year | Up to 500 students |
+| **Professional** | ₹14,999 | ₹3,999 / year | Up to 700 students |
+| **Enterprise** | ₹22,499 | ₹5,999 / year | Up to 1,000 students |
+| **Diamond** | ₹37,499 | ₹8,999 / year | Up to 2,000 students |
+| **Ultimate** | ₹59,999 | ₹11,999 / year | Up to 3,000 students |
 
 ## Core Capabilities & Modules
-- Student Information Dossier (School SIS): Comprehensive admissions, school information management system, Excel bulk import, promotion wizard, and student ledgers.
-- Dual-Track Attendance: Daily student and faculty registers, chronic absentee tracking, formatted register printing.
-- Automated Fee Management: 1-Click batch fee generation for 1,000+ students in <1s, thermal and A4 laser receipts, concessions.
-- Staff HR & Payroll: Roster management, attendance-linked salary deductions, watermarked PDF salary slips.
-- Examinations & Marksheets: Board grading scales, consolidated report card PDFs, rank calculations, and admit cards.
-- Timetable & Calendar: Conflict-free period scheduling and academic event calendar.
-- Digital Library: ISBN book cataloging, circulation checkouts/returns, overdue fine tracking.
-- Certificates & Identity Cards: 1-Click Bonafide, Transfer (TC), Character certificates, and QR-verified ID cards.
-- Automated Backup Engine: Daily background snapshots with SQLite PRAGMA integrity verification and 30-day rotation.
-- Role-Based School ERP Login: Secure local encrypted authentication for administrators, clerks, and teachers without cloud exposure.
+- **Student Information Dossier (School SIS):** Admissions, UDISE+/board identity, Excel bulk import templates, annual promotion wizard, and student ledgers.
+- **Dual-Track Attendance:** Daily student and faculty registers, chronic absentee alerts, attendance-to-payroll linkage, and printable monthly registers.
+- **Automated Fee Management (`Fees` module):** 1-click batch fee generation for 1,000+ students in <1s, thermal POS & A4 PDF receipts, concessions, and defaulter dues registers.
+- **Staff HR & Payroll (`Payroll` module):** RBAC-guarded salary pipeline, allowances, leave deductions, advance/loan ledgers, and watermarked PDF salary slips.
+- **Examinations & Marksheets:** Configurable CBSE / ICSE / State Board grading scales, class tabulation sheets, bulk PDF report cards, and admit cards.
+- **Timetable & Calendar:** Conflict-free period grid with teacher collision checks and academic events calendar.
+- **Digital Library:** Accession cataloging, book checkout/return tracking, and overdue fine logs.
+- **Certificates & Identity Cards:** 1-click Transfer (TC), Bonafide, and Character certificates plus portrait/landscape photo ID badges.
+- **Automated Backup Engine & Security:** Bcrypt password authentication, role-based access controls, SQLite PRAGMA integrity verification, and 30-day rolling daily local backups.
 
 ## System Requirements
-- Operating System: Microsoft Windows 10 & Windows 11 (64-bit)
-- Hardware: Minimum 4 GB RAM (8 GB recommended), 500 MB disk space
-- Architecture: 100% On-premise native desktop School ERP software with embedded SQLite database
+- **Operating System:** Microsoft Windows 10 & Windows 11 (64-bit)
+- **Hardware:** Minimum 4 GB RAM (8 GB recommended), 500 MB free disk space
+- **Latest Binary (`v9.0.0`):** `EduCore_Setup_v9.0.0.exe` (84.63 MB, SHA-256 `2f289f4897feb70ee3173703041b96d1a51db753e1003f6f7267bcf792530dbc`, `0/65 Clean` VirusTotal scan)
 
-## Authoritative Documentation & Links
+## Authoritative Pages & Module Guides
 - [EduCore Homepage](https://educoreapp.in/): Official product overview and 30-day free trial download.
-- [Licensing & Pricing Plans](https://educoreapp.in/licensing.html): Perpetual, one-time lifetime license tiers with zero recurring student fees.
+- [School Fee Management & Receipt Software](https://educoreapp.in/school-fee-management-software.html): Offline fee invoicing, dues tracking, concessions, and A4/thermal receipts.
+- [CBSE Marksheet & Report Card Software](https://educoreapp.in/cbse-report-card-marksheet-software.html): Exam tabulation, board grading scales, bulk PDF marksheets, and admit cards.
+- [Attendance, ID Card & TC Certificate Software](https://educoreapp.in/school-attendance-id-card-tc-software.html): Student/staff roll calls, photo ID badges, Transfer (TC), Bonafide, and Character certificates.
+- [Staff Payroll, Timetable & Library Software](https://educoreapp.in/school-staff-payroll-timetable-library-software.html): Teacher salary slips, clash-free timetables, expense ledgers, and library tracking.
+- [Offline School ERP India (Private Schools, Coaching & Madrasas)](https://educoreapp.in/offline-school-erp-india.html): UDISE+ identity, Excel roster import, and zero-internet campus workflows across India.
+- [Licensing & Pricing Plans](https://educoreapp.in/licensing.html): Time-bound 1-year institutional license tiers with flat annual renewals and zero monthly per-student fees.
 - [Offline vs. Cloud School ERP TCO & Privacy Guide](https://educoreapp.in/offline-vs-cloud-school-erp-tco-guide.html): 1-year, 3-year, and 5-year cost comparison and DPDP Act custody guide.
-- [Complete User Manual & Handbook](https://educoreapp.in/help-support.html): Step-by-step guides for student admission, fee receipts, and backups.
-- [UI Screenshot Gallery](https://educoreapp.in/screenshots.html): High-resolution screenshots of all 10 core administrative modules.
-- [System Specifications & Requirements](https://educoreapp.in/system-requirements.html): Windows 10 & 11 64-bit hardware recommendations and SmartScreen verification guide.
-- [School Management Software & School ERP FAQ](https://educoreapp.in/school-management-software-faq.html): 25 authoritative answers covering school management software, School ERP selection, School SIS features, pricing, offline security, and school ERP login.
-- [Windows Installation & Safety Guide (PDF)](https://educoreapp.in/assets/EduCore_Installation_Guide.pdf): Illustrated two-step guide for Windows Defender SmartScreen.
+- [School Management Software FAQ (25 Answers)](https://educoreapp.in/school-management-software-faq.html): Buyer guide covering offline ERP setup, pricing, DPDP privacy, and modules.
+- [UI Screenshot Gallery](https://educoreapp.in/screenshots.html): High-resolution screenshots of all core interfaces and generated printouts.
+- [Complete User Manual & Handbook](https://educoreapp.in/help-support.html): Step-by-step guides for installation, fee setup, marksheets, and backups.
+- [System Specifications & SmartScreen Guide](https://educoreapp.in/system-requirements.html): Windows 10 & 11 64-bit hardware specs and two-click SmartScreen instructions.
+- [Windows Installation & Safety Guide (PDF)](https://educoreapp.in/assets/EduCore_Installation_Guide.pdf): Illustrated two-step SmartScreen setup guide.
 
 ## Optional
-- [Release Changelog (v8.2.3)](https://educoreapp.in/changelog.html): Public version history, security milestones, and SHA-256 checksums.
-- [About Sublime Enterprises](https://educoreapp.in/about-us.html): Company background, DPDP custody principles, and verified publisher details.
-- [Data Privacy Policy](https://educoreapp.in/privacy-policy.html): On-premise local data governance, DPDP alignment, and zero-telemetry commitment.
-- [Contact & Support](https://educoreapp.in/contact-us.html): Official support, licensing activation, and demo email info@educoreapp.in.
+- [Release Changelog (v9.0.0)](https://educoreapp.in/changelog.html): Public version history, security milestones, and verified SHA-256 checksums (`0/65` VirusTotal clean).
+- [About Sublime Enterprises](https://educoreapp.in/about-us.html): Company background, Srinagar/India engineering identity, and DPDP custody principles.
+- [Data Privacy Policy](https://educoreapp.in/privacy-policy.html): On-premise local SQLite isolation, bcrypt hashing, DPDP alignment, and website analytics disclosure.
+- [Terms of Service / EULA](https://educoreapp.in/terms-of-service.html): End-User License Agreement, 1-year node-locked rights, renewal terms, and data ownership.
+- [Contact & Support](https://educoreapp.in/contact-us.html): Official helpline (+91 9906793888), email (info@educoreapp.in), and license activation instructions.
